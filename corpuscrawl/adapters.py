@@ -3,7 +3,7 @@
   MediaWikiAdapter — structured crawl over the MediaWiki API (allpages generator + allimages), deriving
                      plaintext + sections from wikitext locally. No browser (the API is plain HTTPS).
   WebAdapter       — a bounded, same-prefix readable-content crawl over the TieredFetcher (which
-                     escalates to a real browser on a JS/Cloudflare wall).
+                     escalates to a real browser on a JS interstitial or SPA shell).
 
 Both are resumable: they skip pages already in the pack and checkpoint their continue-token / visited
 frontier, so a crash/sleep/SIGINT resumes mid-crawl. Source definitions come from config.py — the

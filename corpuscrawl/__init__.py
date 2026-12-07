@@ -1,7 +1,7 @@
 """corpuscrawl — build an offline, full-text-searchable corpus from any set of web/wiki sources.
 
 A universal, domain-agnostic reference scraper:
-  * a TIERED fetch engine (polite static httpx → real-browser escalation on a JS/Cloudflare wall),
+  * a TIERED fetch engine (polite static httpx → real-browser escalation on a JS interstitial or SPA shell),
   * pluggable adapters by source type (MediaWiki API, generic web),
   * a resumable SQLite + FTS5 "pack" per source, organized under a *collection* you name.
 

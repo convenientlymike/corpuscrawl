@@ -28,7 +28,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-browser = ["playwright>=1.40"]      # the JS/Cloudflare escalation tier
+browser = ["playwright>=1.40"]      # the JS-render escalation tier
 extract = ["trafilatura>=1.6"]      # best-in-class readable extraction for web sources
 yaml = ["pyyaml>=6.0"]              # YAML sources configs
 all = ["playwright>=1.40", "trafilatura>=1.6", "pyyaml>=6.0"]

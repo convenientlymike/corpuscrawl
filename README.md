@@ -6,8 +6,8 @@
 
 A universal, domain-agnostic reference scraper: point it at a MediaWiki API or a guide site, and it
 crawls the content into a resumable SQLite + FTS5 "pack" you can search in milliseconds — offline,
-with no re-fetching. Politeness, robots-correctness, and a real-browser fallback for JS/Cloudflare
-walls are built in.
+with no re-fetching. Politeness, robots-correctness, and a real-browser fallback for
+JavaScript-rendered pages are built in.
 
 [![CI](https://github.com/convenientlymike/corpuscrawl/actions/workflows/ci.yml/badge.svg)](https://github.com/convenientlymike/corpuscrawl/actions/workflows/ci.yml)
 &nbsp;![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
@@ -26,9 +26,9 @@ walls are built in.
 
 Reference knowledge you rely on lives scattered across wikis and guide sites — fine until you need to
 *search across all of it fast*, work offline, or feed it to a tool. Hitting those sites live is slow,
-rate-limited, and brittle; ad-hoc scrapers re-fetch everything on every run, choke on JS-rendered or
-Cloudflare-gated pages, and quietly ignore `robots.txt` (or over-block on it — Python's stdlib parser
-famously false-negatives an explicitly-*allowed* path).
+rate-limited, and brittle; ad-hoc scrapers re-fetch everything on every run, choke on
+JavaScript-rendered pages and interstitials, and quietly ignore `robots.txt` (or over-block on it —
+Python's stdlib parser famously false-negatives an explicitly-*allowed* path).
 
 **corpuscrawl** solves all of that once, universally:
 
@@ -38,7 +38,7 @@ famously false-negatives an explicitly-*allowed* path).
 - **Domain-agnostic.** A *collection* is any namespace you choose (a project, a topic, a game, a
   product). The engine has zero knowledge of your domain — sources are pure config.
 - **Resilient by design.** Resumable (crash / sleep / Ctrl-C → re-run continues), idempotent, polite,
-  and it escalates to a **real browser** only when a page is a JS/SPA shell or an anti-bot wall.
+  and it escalates to a **real browser** only when a page is a JS/SPA shell or a JavaScript interstitial.
 
 ## ✨ Features
 
@@ -55,7 +55,7 @@ famously false-negatives an explicitly-*allowed* path).
   `429/503` (honoring `Retry-After`), and **correct** `robots.txt` (a self-contained Google-spec
   matcher: longest-match wins, `Allow` breaks ties, `*`/`$` wildcards — no stdlib false-negatives).
 - **Browser** — automatic escalation to a **real Chrome-for-Testing render** (Playwright) when a
-  response is a JS/SPA shell or a Cloudflare/anti-bot wall. One reused instance per run.
+  response is an empty JS/SPA shell or a JavaScript interstitial. One reused instance per run.
 
 ### 🗄️ A resumable, searchable pack
 - **SQLite + FTS5** per source (`<packs-dir>/<collection>/<source>/pack.sqlite`) with BM25 ranking +
@@ -192,8 +192,8 @@ examples/       sources.example.json
 - **Polite by default** — rate-limit + jitter, honest identifiable User-Agent, backoff on `429/503`.
 - **robots-correct** — a Google-spec matcher; set `CORPUSCRAWL_IGNORE_ROBOTS=1` only when you own the
   source.
-- **Public content only** — the browser tier renders *public* pages to defeat JS/anti-bot gating; it
-  is not a login/paywall bypass.
+- **Public content only** — the browser tier renders *public* pages that need JavaScript, under the
+  same honest User-Agent; it is not a login/paywall bypass.
 - No secrets, no telemetry, no network egress beyond the sources you configure.
 
 ## 📄 License

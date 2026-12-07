@@ -3,13 +3,13 @@
 TieredFetcher.get(url) escalates automatically:
   1. static  — a polite httpx GET (honest UA, rate-limit + jitter, retry/backoff on 429/503,
      Retry-After honored, robots.txt aware).
-  2. browser — when the static response is an anti-bot wall (Cloudflare "just a moment", a JS
-     challenge) or an empty JS/SPA shell, escalate to a REAL Chrome-for-Testing render (Playwright
-     + the cached CfT binary, keychain-safe flags, ONE fresh reused instance per run). This is the
-     legitimate "bypass" tier — a real browser rendering PUBLIC content.
+  2. browser — when the static response is a JS interstitial or an empty JS/SPA shell, escalate to a
+     REAL Chrome-for-Testing render (Playwright + the cached CfT binary, keychain-safe flags, ONE
+     fresh reused instance per run). It sends the same honest User-Agent, applies no fingerprint
+     masking, solves no CAPTCHAs, and is for PUBLIC pages only.
 
 The MediaWiki adapter does NOT use the browser tier (its API is plain HTTPS); the browser tier only
-fires for a `web` source behind JS/Cloudflare.
+fires for a `web` source whose pages need JavaScript.
 """
 from __future__ import annotations
 

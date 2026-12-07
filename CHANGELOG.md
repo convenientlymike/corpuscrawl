@@ -11,7 +11,8 @@ All notable changes to this project are documented here. The format is based on
 ### Added
 - **Tiered fetch engine** (`core.TieredFetcher`): polite static `httpx` (honest User-Agent, rate-limit
   + jitter, exponential backoff on `429/503` honoring `Retry-After`) with automatic escalation to a
-  real Chrome-for-Testing render (Playwright) when a response is a JS/SPA shell or an anti-bot wall.
+  real Chrome-for-Testing render (Playwright) when a response is a JS/SPA shell or a JavaScript
+  interstitial.
 - **Correct `robots.txt` matcher** — a self-contained Google-spec implementation (longest-match wins,
   `Allow` breaks ties, `*`/`$` wildcards) that fixes the stdlib `urllib.robotparser` false-negative on
   an explicitly-allowed path behind a wildcard `Disallow`.
