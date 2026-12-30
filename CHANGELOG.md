@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+- README: the install commands use the GitHub source; the hint for YAML configs names `pyyaml`.
+
 ## [1.0.0] - 2026-08-28
 
 ### Added

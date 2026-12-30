@@ -76,7 +76,7 @@ corpuscrawl is a CLI + Python library, so the fastest way to try it is to run it
 no sign-up. Install, then build and search a corpus in three lines:
 
 ```bash
-pip install corpuscrawl
+pip install git+https://github.com/convenientlymike/corpuscrawl
 corpuscrawl crawl --url https://www.mediawiki.org --type mediawiki --collection docs --max-pages 50
 corpuscrawl search "parser functions" --collection docs
 ```
@@ -88,8 +88,10 @@ corpuscrawl search "parser functions" --collection docs
 ## 🚀 Quickstart
 
 ```bash
-pip install corpuscrawl                 # core (MediaWiki + static web)
-pip install "corpuscrawl[all]"          # + browser fallback, trafilatura, YAML configs
+# core (MediaWiki + static web)
+pip install git+https://github.com/convenientlymike/corpuscrawl
+# or with browser fallback, trafilatura and YAML configs
+pip install "corpuscrawl[all] @ git+https://github.com/convenientlymike/corpuscrawl"
 
 # quickstart — no config file: crawl one wiki, then search it
 corpuscrawl crawl --url https://www.mediawiki.org --type mediawiki --collection docs

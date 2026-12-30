@@ -51,7 +51,7 @@ def _read(path: Path) -> object:
         try:
             import yaml  # type: ignore
         except ImportError as exc:  # pragma: no cover
-            raise ConfigError("YAML config needs PyYAML (pip install corpuscrawl[yaml])") from exc
+            raise ConfigError("YAML config needs PyYAML (pip install pyyaml)") from exc
         return yaml.safe_load(text)
     return json.loads(text)
 
